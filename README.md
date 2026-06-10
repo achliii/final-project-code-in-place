@@ -8,6 +8,7 @@ Este es el proyecto final desarrollado para el curso **Code in Place 2026 (CS 10
 El proyecto está publicado y se puede ejecutar directamente en el entorno web oficial de Stanford Code in Place:
 👉 **[Ejecutar en Stanford Code in Place](https://codeinplace.stanford.edu/cip6/share/sjUou74wrZfmd3ejuVDg)**
 
+![alt text](image.png)
 ---
 
 ## 📋 Características
@@ -37,6 +38,7 @@ El sistema solicita los siguientes valores del hemograma para construir la consu
 El repositorio cuenta con la siguiente estructura:
 
 - `main.py`: Código principal del programa. Maneja la interacción con el usuario, la traducción de los prompts y la llamada al modelo de IA.
+- `ai.py`: Módulo que simula y encapsula la llamada a OpenAI (para ejecución fuera de la plataforma).
 - `README.md`: Documentación del proyecto (este archivo).
 
 ---
@@ -58,37 +60,14 @@ git clone https://github.com/tu-usuario/final-project-code-in-place.git
 cd final-project-code-in-place
 ```
 
-#### Paso B: Crear un archivo `ai.py` local
-Crea un archivo llamado `ai.py` en el mismo directorio. Puedes usar este código de ejemplo que utiliza la biblioteca oficial de OpenAI o usar una respuesta de prueba:
+#### Paso B: Configurar tu API Key de OpenAI
+Abre el archivo `ai.py` en tu editor de código y busca la línea **8**:
 
 ```python
-# Ejemplo de ai.py utilizando OpenAI
-import os
-from openai import OpenAI
-
-def call_gpt(prompt):
-    # Asegúrate de tener tu API Key configurada como variable de entorno: OPENAI_API_KEY
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        return (
-            "[MODO SIMULACIÓN LOCAL]\n"
-            "No se detectó la variable de entorno OPENAI_API_KEY.\n"
-            f"El prompt que se enviaría a GPT es:\n{prompt}"
-        )
-    
-    try:
-        client = OpenAI(api_key=api_key)
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[
-                {"role": "system", "content": "Eres un asistente médico experto en hematología. Proporciona información educativa, no diagnósticos definitivos."},
-                {"role": "user", "content": prompt}
-            ]
-        )
-        return response.choices[0].message.content
-    except Exception as e:
-        return f"Error al llamar a la API de OpenAI: {str(e)}"
+OPENAI_API_KEY = "TU_API_KEY_AQUI"
 ```
+
+Reemplaza `"TU_API_KEY_AQUI"` con tu clave real de OpenAI. Si prefieres no escribir la clave directamente en el código, puedes dejar esa línea intacta y definir la variable de entorno `OPENAI_API_KEY` en tu sistema operativo.
 
 #### Paso C: Instalar dependencias necesarias
 Si usas la integración con OpenAI:
